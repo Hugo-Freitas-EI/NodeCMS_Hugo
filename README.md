@@ -2,7 +2,7 @@
 
 A custom, WordPress-inspired **Content Management System built from scratch** with Node.js, Express, MySQL and EJS.
 
-Built as a final-year internship project at Celeuma Creative Agency (Viseu, Portugal) for the BSc in Computer Engineering at ESTGV / Instituto Politécnico de Viseu (Feb–Jun 2026).
+Built as a final-year internship project at Celeuma Multimédia (Viseu, Portugal) for the BSc in Computer Engineering at ESTGV / Instituto Politécnico de Viseu (Feb–Jun 2026).
 
 **Live demo:** https://projectoestagiofinal.onrender.com
 
