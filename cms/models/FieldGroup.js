@@ -18,7 +18,7 @@ const FieldGroup = {
 
   async findByPostType(postType) {
     const [rows] = await db.query(
-      'SELECT * FROM field_groups WHERE FIND_IN_SET(?, post_type) ORDER BY id',
+      "SELECT * FROM field_groups WHERE ? = ANY(string_to_array(post_type, ',')) ORDER BY id",
       [postType]
     );
     rows.forEach(r => { r.post_types = r.post_type ? r.post_type.split(',') : []; });

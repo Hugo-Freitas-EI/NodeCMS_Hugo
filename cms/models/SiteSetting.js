@@ -15,8 +15,8 @@ const SiteSetting = {
 
   async set(key, value) {
     await db.query(
-      'INSERT INTO site_settings (`key`, `value`) VALUES (?,?) ON DUPLICATE KEY UPDATE `value` = ?',
-      [key, value, value]
+      'INSERT INTO site_settings (`key`, `value`) VALUES (?,?) ON CONFLICT (`key`) DO UPDATE SET `value` = EXCLUDED.`value`',
+      [key, value]
     );
   },
 

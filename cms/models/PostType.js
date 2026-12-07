@@ -69,7 +69,7 @@ const PostType = {
         }
         // Migrate field_groups comma-separated post_type values
         const [fgRows] = await db.query(
-          "SELECT id, post_type FROM field_groups WHERE FIND_IN_SET(?, post_type)", [currentName]
+          "SELECT id, post_type FROM field_groups WHERE ? = ANY(string_to_array(post_type, ','))", [currentName]
         );
         for (const row of fgRows) {
           const updated = row.post_type.split(',')
